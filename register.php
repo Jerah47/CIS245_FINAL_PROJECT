@@ -30,7 +30,7 @@ if (isset($_POST["register"])) {
     <title>Registration</title>
 </head>
 <body>
-<h1></h1>
+<h1>Item Place</h1>
 <h2>Create an Account</h2>
 
 <form method="POST" action="register.php">
