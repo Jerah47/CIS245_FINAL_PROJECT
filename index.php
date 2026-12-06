@@ -5,7 +5,7 @@
     <title>Login</title>
 </head>
 <body>
-<h1></h1>
+<h1>Item Place</h1>
 <h2>Login</h2>
 
 <form action="login.php" method="POST">
