@@ -23,10 +23,10 @@ $result = mysqli_stmt_get_result($stmt);
 <html>
 
 <head>
-    <title> Items</title>
+    <title>Items</title>
 </head>
 <body>
-<h1></h1>
+<h1>Item Place</h1>
 <a href="home.php">Back to Marketplace</a>
 <br><br>
 
