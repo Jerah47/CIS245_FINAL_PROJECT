@@ -15,10 +15,10 @@ $result = mysqli_query($con, $query);
 <!DOCTYPE html>
 <html>
 <head>
-    <title></title>
+    <title>Item Place</title>
 </head>
 <body>
-<h1></h1>
+<h1>Item Place</h1>
 
 <?php
 
