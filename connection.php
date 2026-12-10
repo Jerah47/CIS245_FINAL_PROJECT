@@ -3,7 +3,7 @@
 $servername = "localhost";
 $username = "root";
 $password = "";
-$dbname = "Item Place";
+$dbname = "item_place";
 
 $con = mysqli_connect($servername, $username, $password, $dbname);
 

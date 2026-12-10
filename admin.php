@@ -11,6 +11,19 @@ if ($_SESSION["role"] != "admin") {
     echo "Access denied. Administrators only.";
     exit();
 }
+if (isset($_POST["send_reply"])) {
+
+    $inquiry_id = $_POST["inquiry_id"];
+    $reply = trim($_POST["reply"]);
+
+    if ($reply != "") {
+        
+        $query = "UPDATE inquiries SET reply = ? WHERE inquiry_id = ?";
+        $stmt = mysqli_prepare($con, $query);
+        mysqli_stmt_bind_param($stmt, "si", $reply, $inquiry_id);
+        mysqli_stmt_execute($stmt); 
+    }
+}
 if (isset($_POST["add"])) {
     $item_name = $_POST["item_name"];
     $game_name = $_POST["game_name"];
@@ -33,6 +46,11 @@ if (isset($_POST["delete"])) {
 
 $query = "SELECT * FROM items";
 $result = mysqli_query($con, $query);
+$inquiry_sql = "SELECT inquiries.inquiry_id, inquiries.message, inquiries.reply, users.name, items.item_name
+FROM inquiries
+INNER JOIN users ON inquiries.user_id = users.user_id
+INNER JOIN items ON inquiries.item_id = items.item_id";
+$inquiries_result = mysqli_query($con, $inquiry_sql);
 
 ?>
 
@@ -99,5 +117,25 @@ if (mysqli_num_rows($result) > 0) {
 
 ?>
 
+<h2>Customer Messages</h2>
+<?php
+while ($inquiry = mysqli_fetch_assoc($inquiries_result)) {
+    echo "<h3>" . htmlspecialchars($inquiry["item_name"]) . "</h3>";
+    echo "Name: " . htmlspecialchars($inquiry["name"]) . "<br>";
+    echo "Message: " . htmlspecialchars($inquiry["message"]) . "<br>";
+    echo "reply: " . htmlspecialchars($inquiry["reply"] ?? "") . "<br><br>";
+    ?>
+    <form method="POST" action="admin.php">
+        <input type="hidden" name="inquiry_id"
+            value="<?php echo $inquiry["inquiry_id"]; ?>"> 
+        <textarea name="reply" placeholder="write your reply" required></textarea>
+        <br><br>
+        <input type="submit" name="send_reply" value="Send Reply">
+
+    </form>
+    <?php
+}
+?>
+<hr>
 </body>
 </html>

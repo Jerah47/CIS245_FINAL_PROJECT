@@ -45,6 +45,7 @@ if (isset($_POST["register"])) {
     Password:
     <input type="password" name="password" required>
     <br><br>
+    
     <input type="submit" name="register" value="Register">
 
 </form>

@@ -30,13 +30,15 @@ if (mysqli_num_rows($result) == 1) {
 
     } else {
 
-        echo "Invalid email or password.";
+        header("Location: index.php?error=invalid");
+        exit();
 
     }
 
 } else {
 
-    echo "Invalid email or password.";
+    header("Location: index.php?error=invalid");
+        exit();
 
 }
 
